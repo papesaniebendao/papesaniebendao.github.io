@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DropGuard — Case study — Pape Saniebe Ndao</title>
+<meta name="description" content="An early-warning system that predicts MOOC dropout, explains it and recommends what to do. AUC 0.743, deployed in Moodle, published at EAI MLICOM 2026.">
+<link rel="canonical" href="https://papesaniebendao.github.io/en/dropguard.html">
+<link rel="alternate" hreflang="fr" href="https://papesaniebendao.github.io/dropguard.html">
+<link rel="alternate" hreflang="en" href="https://papesaniebendao.github.io/en/dropguard.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DropGuard — Case study">
+<meta property="og:description" content="An early-warning system that predicts MOOC dropout, explains it and recommends what to do. AUC 0.743, deployed in Moodle, published at EAI MLICOM 2026.">
+<meta property="og:image" content="https://papesaniebendao.github.io/assets/og-image.png">
+<meta property="og:url" content="https://papesaniebendao.github.io/en/dropguard.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2314213D'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23B8963E'%3EPN%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213D; --text:#2B2F36; --muted:#71757D; --faint:#A3A6AC;
+  --hair:#E6E6E3; --soft:#F5F5F3; --gold:#B8963E; --bg:#FFFFFF;
+  --serif:"Newsreader", Georgia, serif;
+  --sans:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.u{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.u:hover{color:var(--ink);background-image:linear-gradient(var(--gold),var(--gold))}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
+
+/* grille : texte 640, figures 880, notes en marge sur grand écran */
+.page{display:grid;grid-template-columns:1fr min(640px,100% - 56px) 1fr;column-gap:28px}
+.page > *{grid-column:2}
+.page > .bleed{grid-column:1 / -1;width:min(880px,100% - 56px);justify-self:center}
+.page > .full{grid-column:1 / -1}
+
+header{padding:36px 0 0}
+header .bar{display:flex;align-items:center;gap:14px}
+header img{width:36px;height:36px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+header .name{font-weight:500;color:var(--ink);margin-right:auto;font-size:15px}
+header nav{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+.lang{font:500 12px var(--sans);color:var(--muted);border:1px solid var(--hair);border-radius:20px;padding:3px 9px;margin-left:6px}
+.back{font-size:14px;color:var(--muted);margin-top:72px;display:inline-block}
+.back:hover{color:var(--ink)}
+
+/* titre */
+.kicker{font-size:14px;color:var(--muted);margin:40px 0 14px}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(48px,7vw,84px);line-height:1;letter-spacing:-.03em;color:var(--ink);margin:0 0 26px}
+.dek{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.6vw,28px);line-height:1.35;color:var(--ink);margin:0 0 44px;letter-spacing:-.005em}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:0;padding:22px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font-size:14px}
+.meta dt{color:var(--muted);margin-bottom:4px}
+.meta dd{margin:0;color:var(--text);line-height:1.5}
+
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:56px 0 24px}
+.keys div{display:flex;flex-direction:column;gap:8px}
+.keys dd{order:1;margin:0;font-family:var(--serif);font-weight:300;font-size:48px;line-height:1;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.keys dt{order:2;font-size:13.5px;color:var(--muted);line-height:1.45}
+
+/* sommaire */
+.toc{margin:64px 0 0;padding:0;list-style:none;counter-reset:t;columns:2;column-gap:40px;font-size:15px}
+.toc li{counter-increment:t;padding:7px 0;border-top:1px solid var(--hair);break-inside:avoid}
+.toc a{display:flex;gap:12px;color:var(--text)}
+.toc a::before{content:counter(t);color:var(--faint);font-variant-numeric:tabular-nums;width:14px}
+.toc a:hover{color:var(--ink)}
+
+/* article */
+article{counter-reset:s}
+article h2{counter-increment:s;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.15;letter-spacing:-.015em;color:var(--ink);margin:104px 0 22px;display:flex;gap:18px;align-items:baseline}
+article h2::before{content:counter(s);font-family:var(--sans);font-size:14px;color:var(--gold);font-weight:500;transform:translateY(-6px)}
+article p{margin:0 0 20px}
+article p b{color:var(--ink);font-weight:500}
+.lead{font-size:19px;line-height:1.65;color:var(--text)}
+.aside{font-size:14px;color:var(--muted);line-height:1.55;border-left:2px solid var(--gold);padding:2px 0 2px 14px;margin:0 0 24px}
+code{font:13.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:2px 5px;border-radius:3px;color:var(--ink)}
+
+/* figures */
+figure{margin:48px 0 56px}
+.fig{border-top:1px solid var(--ink);padding-top:16px}
+.fig-title{font-family:var(--serif);font-size:20px;color:var(--ink);margin:0 0 4px;font-weight:400}
+.fig-sub{font-size:14px;color:var(--muted);margin:0 0 18px}
+figcaption{font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:14px;max-width:46em}
+figcaption b{color:var(--text);font-weight:500}
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+svg.chart text{font-family:var(--sans);font-size:12px;fill:var(--muted)}
+svg.chart .lbl{fill:var(--text);font-size:13px}
+svg.chart .val{font-family:var(--serif);font-size:17px;fill:var(--ink)}
+svg.chart .hi{fill:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+
+/* avant / après */
+.ba{display:grid;grid-template-columns:1.3fr 1fr 1fr;border-top:1px solid var(--ink);font-size:15px}
+.ba div{padding:14px 0;border-bottom:1px solid var(--hair)}
+.ba .h{font-size:13px;color:var(--muted);padding:10px 0}
+.ba .k{color:var(--muted)}
+.ba .b{font-family:var(--serif);font-size:24px;color:var(--faint);text-decoration:line-through;text-decoration-color:var(--gold);text-decoration-thickness:1.5px}
+.ba .a{font-family:var(--serif);font-size:24px;color:var(--ink)}
+
+/* matrice des niveaux */
+.levels{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.levels div{padding:16px 18px 18px 0;border-right:1px solid var(--hair)}
+.levels div + div{padding-left:18px}
+.levels div:last-child{border-right:0}
+.levels .n{font-family:var(--serif);font-size:22px;color:var(--ink)}
+.levels .r{font-size:13px;color:var(--muted);margin:2px 0 10px;font-variant-numeric:tabular-nums}
+.levels p{margin:0;font-size:14.5px;line-height:1.55}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;transform:translateY(-2px)}
+
+.shot{background:var(--soft);border-radius:6px;padding:36px 36px 0;overflow:hidden}
+.shot img{display:block;width:100%;border-radius:4px 4px 0 0;box-shadow:0 30px 60px -30px rgba(20,33,61,.35)}
+
+.stack{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.stack li{font-size:13.5px;border:1px solid var(--hair);border-radius:999px;padding:3px 11px}
+
+.next{margin-top:120px;padding:48px 0 0;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.next p{margin:0;font-family:var(--serif);font-size:26px;color:var(--ink);font-weight:300}
+.next a{font-weight:500;color:var(--ink)}
+footer{padding:72px 0 40px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  header nav{display:none}
+  .meta,.keys{grid-template-columns:1fr 1fr}
+  .keys dd{font-size:40px}
+  .toc{columns:1}
+  .two{grid-template-columns:1fr;gap:32px}
+  .levels{grid-template-columns:1fr}
+  .levels div,.levels div + div{border-right:0;border-bottom:1px solid var(--hair);padding:14px 0}
+  article h2{font-size:28px;margin-top:80px}
+  .shot{padding:16px 16px 0}
+  .ba .b,.ba .a{font-size:20px}
+  .fig{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  svg.chart[viewBox^="0 0 880"]{min-width:760px}
+  .fig-sub::after{content:" Swipe the chart.";color:var(--faint)}
+  .two .fig-sub::after{content:""}
+}
+</style>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-lang]");if(a){try{localStorage.setItem("lang",a.getAttribute("data-lang"))}catch(x){}}});})();</script>
+<link rel="stylesheet" href="../assets/motion.css">
+<script src="../assets/motion.js" defer></script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="bar">
+      <img src="../assets/pape-saniebe-ndao.jpg" alt="" width="36" height="36">
+      <a class="name" href="./">Pape Saniebe Ndao</a>
+      <nav><a href="index.html#travaux">Work</a><a href="index.html#apropos">About</a><a href="index.html#parcours">Background</a><a href="../assets/CV_Pape_Saniebe_Ndao_FR.pdf" download>CV</a></nav>
+      <a class="lang" href="../dropguard.html" hreflang="fr" lang="fr" data-lang="fr" aria-label="Version française">FR</a>
+    </div>
+  </header>
+
+  <a class="back" href="index.html">Back to home</a>
+  <p class="kicker">Case study, Master's thesis</p>
+  <h1>DropGuard</h1>
+  <p class="dek">An early-warning system that predicts dropout in online courses, explains why, and tells the teacher what to do.</p>
+
+  <dl class="meta">
+    <div><dt>Role</dt><dd>Design, data, models and deployment</dd></div>
+    <div><dt>Supervision</dt><dd>Dr Awa Diattara, Gaston Berger University</dd></div>
+    <div><dt>Period</dt><dd>April 2025 – November 2026</dd></div>
+    <div><dt>Outcome</dt><dd>18/20, paper at EAI MLICOM 2026</dd></div>
+  </dl>
+
+  <dl class="keys">
+    <div><dt>AUC on an independent test set</dt><dd>0.743</dd></div>
+    <div><dt>Calibration error halved</dt><dd>÷&thinsp;2</dd></div>
+    <div><dt>Still-enrolled dropouts flagged by day 28</dt><dd>43.6%</dd></div>
+    <div><dt>False alerts at the alert threshold</dt><dd>9.4%</dd></div>
+  </dl>
+
+  <ol class="toc">
+    <li><a href="#probleme">The problem</a></li>
+    <li><a href="#donnees">Data and features</a></li>
+    <li><a href="#fuites">The turning point: two data leaks</a></li>
+    <li><a href="#modele">The model and its calibration</a></li>
+    <li><a href="#expliquer">Explaining and profiling</a></li>
+    <li><a href="#deployer">Recommending and deploying</a></li>
+    <li><a href="#impact">What the system really enables</a></li>
+    <li><a href="#limites">Limits and next steps</a></li>
+  </ol>
+
+  <article class="full page" style="row-gap:0">
+
+    <h2 id="probleme">The problem</h2>
+    <p class="lead">In MOOCs, most learners never finish: the median completion rate is around 13%. Teachers find out too late, once the student has already left.</p>
+    <p>Existing early-warning systems often stop at a score: “this student is at risk of dropping out”. But a teacher can't do anything with a score alone. They need to know <b>why</b> the student is struggling, and <b>what to offer</b>. DropGuard links the three steps, predict, explain, recommend, in a single tool built into Moodle.</p>
+
+    <h2 id="donnees">Data and features</h2>
+    <p>The system is trained on OULAD, a public dataset from the Open University: <b>32,593 enrolments</b> and <b>10.6 million timestamped interactions</b> with the platform. The target is simple: did the student withdraw before the end of the course?</p>
+    <p>Each student is described by <b>85 features</b>, computed over two time windows: their full history since the start of the course, and their last 14 days. The history says who the student is; the recent window says what is changing. To check that the dual window really helps, I ran an ablation study.</p>
+
+    <figure class="bleed">
+      <div class="fig">
+        <p class="fig-title">The recent window only adds value on top of the history</p>
+        <p class="fig-sub">Mean cross-validated AUC (5 folds), by feature set</p>
+        <svg class="chart" id="c-ablation" viewBox="0 0 880 210" role="img" aria-label="Recent only 0.699; history only 0.728; history and recent 0.734; full 0.735"></svg>
+      </div>
+      <figcaption>On its own, the 14-day window does worse than the baseline models. Added to the history, it improves the result <b>on every one of the five folds</b>. The axis starts at 0.68 to make the gaps readable.</figcaption>
+    </figure>
+
+    <p>The model predicts at five points in the course: days 28, 56, 84, 112 and 140. That gives <b>129,006 examples</b>. All snapshots of the same student stay on the same side of the train / test split, so a student is never both a training example and an exam question.</p>
+
+    <h2 id="fuites">The turning point: two data leaks</h2>
+    <p class="lead">The first version of DropGuard reported an AUC of 0.89. It was too good to be true. While reviewing the whole pipeline for the paper, I found out why.</p>
+    <p><b>First leak:</b> students who had already officially withdrawn were still in the data at prediction time, so the model was “predicting” dropouts that had already happened. <b>Second leak:</b> 12.3% of students had taken several runs of the same course, and their grades were mixed across runs. The model was seeing information it would never have in real conditions.</p>
+
+    <figure>
+      <div class="ba" role="table" aria-label="Before and after fixing the leaks">
+        <div class="h" role="columnheader"></div><div class="h" role="columnheader">Before</div><div class="h" role="columnheader">After</div>
+        <div class="k">Cross-validated AUC</div><div class="b">0.885</div><div class="a">0.735</div>
+        <div class="k">Training examples</div><div class="b">162,965</div><div class="a">129,006</div>
+        <div class="k">Dropout rate in the data</div><div class="b">31.2%</div><div class="a">13.1%</div>
+      </div>
+      <figcaption>The two fixes cost 15 points of AUC. The 13.1% dropout rate better reflects what the system will face once deployed, where students who have already left are no longer tracked.</figcaption>
+    </figure>
+
+    <p>The result is less impressive, but it is honest, and this corrected version is the one that was reviewed, accepted and presented at MLICOM 2026. That is the lesson I take from the project: <b>a model is only as good as its evaluation.</b></p>
+
+    <h2 id="modele">The model and its calibration</h2>
+    <p>I chose XGBoost: on tabular data, gradient boosting remains the reference, it handles class imbalance well, and its trees lend themselves to SHAP explanations. I compared it with two baselines on the independent test set.</p>
+
+    <figure class="bleed">
+      <div class="two">
+        <div class="fig">
+          <p class="fig-title">XGBoost beats the baselines</p>
+          <p class="fig-sub">AUC on the independent test set</p>
+          <svg class="chart" id="c-models" viewBox="0 0 416 170" role="img" aria-label="Logistic regression 0.725; random forest 0.731; XGBoost 0.743"></svg>
+        </div>
+        <div class="fig">
+          <p class="fig-title">Calibration halves the error</p>
+          <p class="fig-sub">Brier score on the test set, lower is better</p>
+          <svg class="chart" id="c-brier" viewBox="0 0 416 170" role="img" aria-label="Raw 0.201; constant baseline 0.112; calibrated 0.101"></svg>
+        </div>
+      </div>
+      <figcaption>The AUC gap is modest, about 1.5 points, and I present it as such. Calibration matters more in practice: before it, a predicted probability of 60% actually meant about 15% of students dropping out. After Platt scaling, the score falls below the <b>constant baseline</b> (0.112), which always predicts the average rate.</figcaption>
+    </figure>
+
+    <p>A calibrated probability makes meaningful thresholds possible. Rather than picking arbitrary values, I set them from an operational constraint: the number of false alerts a teacher can reasonably accept.</p>
+
+    <figure>
+      <div class="levels">
+        <div><span class="n"><span class="dot" style="background:#C9CBCF"></span>Low</span><p class="r">score &lt; 0.246</p><p>Generic encouragement and course resources. No LLM call, no alert.</p></div>
+        <div><span class="n"><span class="dot" style="background:#14213D"></span>Alert</span><p class="r">0.246 to 0.305</p><p>Personalised message with resources. False alerts capped at 10%; 9.4% measured on the test set.</p></div>
+        <div><span class="n"><span class="dot" style="background:#B8963E"></span>Critical</span><p class="r">score ≥ 0.305</p><p>Personalised message and a systematic alert to the teacher. False alerts capped at 5%.</p></div>
+      </div>
+    </figure>
+
+    <h2 id="expliquer">Explaining and profiling</h2>
+    <p>For each at-risk student, SHAP values show which features push the score up. I group them into four causes a teacher understands without technical training: <b>inactivity</b>, <b>academic difficulty</b>, <b>overload</b> and <b>disengagement</b>. By far the most influential feature is the average grade on submitted assessments.</p>
+    <p>In parallel, K-Means assigns each student one of four engagement profiles. The profile is deliberately independent of the score: a well-engaged student can become at risk if their recent activity collapses.</p>
+
+    <figure class="bleed">
+      <div class="fig">
+        <p class="fig-title">Four profiles, and a risk that follows engagement</p>
+        <p class="fig-sub">Breakdown of the 27,538 enrolments at day 28, and each profile's later dropout rate</p>
+        <svg class="chart" id="c-profiles" viewBox="0 0 880 236" role="img" aria-label="Highly engaged 5.1% of enrolments, 10.2% dropout; well engaged 28.3%, 15.3%; moderately engaged 56.3%, 20.0%; critical risk 10.3%, 23.6%"></svg>
+      </div>
+      <figcaption>The dropout rate rises as engagement falls, from 10.2% to 23.6%. Profiles are used to adapt the tone and the type of resource offered; the alert level itself comes from the score.</figcaption>
+    </figure>
+
+    <h2 id="deployer">Recommending and deploying</h2>
+    <p>Recommendation crosses the profile with the main cause in a 16-cell matrix. Each cell says which types of resources to offer, and the system fetches up to <b>three real course resources</b> through the Moodle API: a quiz for academic difficulty, the forum for disengagement. An LLM (GPT-OSS 20B) only writes the message, with no personal data, and the teacher approves it before it is sent.</p>
+
+    <figure class="bleed">
+      <div class="shot"><img src="../assets/dropguard-rapport-enseignant.png" alt="DropGuard teacher report in Moodle: students sorted by score, with level, profile, main cause and recommendations"></div>
+      <figcaption><b>The teacher report in Moodle.</b> Students are sorted by score, with their level, profile, main cause and suggested resources. Students never see a score, only advice and links. Real screenshot, names anonymised (interface in French).</figcaption>
+    </figure>
+
+    <p>Every night, a PHP Moodle plugin recomputes the features and calls a FastAPI service with four endpoints. The whole stack, Moodle, MariaDB and the API, is containerised with Docker and can be relaunched identically.</p>
+    <ul class="stack"><li>Python</li><li>XGBoost</li><li>SHAP</li><li>scikit-learn</li><li>FastAPI</li><li>Pydantic</li><li>Docker</li><li>Moodle (PHP)</li><li>MariaDB</li><li>GPT-OSS 20B</li></ul>
+
+    <h2 id="impact">What the system really enables</h2>
+    <p>An AUC doesn't say how many students you can help. So I counted the 2,060 students in the test set who eventually dropped out, and looked at where they stood at day 28, the first prediction date.</p>
+
+    <figure class="bleed">
+      <div class="fig">
+        <p class="fig-title">By day 28, half of future dropouts have already left</p>
+        <p class="fig-sub">The 2,060 final dropouts in the test set, seen at day 28</p>
+        <svg class="chart" id="c-funnel" viewBox="0 0 880 150" role="img" aria-label="1,050 already withdrawn; of the 1,010 still enrolled, about 440 flagged at the alert threshold"></svg>
+      </div>
+      <figcaption>51% of dropouts have already happened by day 28 and are beyond any intervention. Of the 1,010 still-enrolled students who will drop out, DropGuard flags <b>43.6%</b> at the alert threshold. That is what the system <b>detects</b>; what it can <b>prevent</b> depends on how teachers and students respond, and remains to be measured.</figcaption>
+    </figure>
+
+    <figure class="bleed">
+      <div class="fig">
+        <p class="fig-title">Future dropouts stand out from the first month</p>
+        <p class="fig-sub">Mean calibrated score at day 28 and day 140, by final outcome</p>
+        <svg class="chart" id="c-traj" viewBox="0 0 880 170" role="img" aria-label="Future dropouts: 0.255 at day 28, 0.160 at day 140. Persisters: 0.171 at day 28, 0.072 at day 140."></svg>
+      </div>
+      <figcaption>By day 28, the mean score of future dropouts is already above the alert threshold. The gap then narrows: late dropouts look more like persisters. <b>The start of the course is the best time to act.</b></figcaption>
+    </figure>
+
+    <h2 id="limites">Limits and next steps</h2>
+    <p><b>One cause dominates.</b> 99.6% of critical cases are attributed to academic difficulty, because the model relies mainly on grades. In practice, the recommendation matrix mostly uses a single row. Rebalancing the causes is the first improvement to make.</p>
+    <p><b>The real effect isn't measured yet.</b> The data is retrospective: it shows what the system detects, not the dropouts it prevents. The natural next step is a trial with real courses and real teachers.</p>
+    <p><b>A single dataset.</b> OULAD comes from one British university. Before any deployment elsewhere, the model would need to be retrained and audited on local data, including by subgroup.</p>
+
+    <div class="next">
+      <p>Paper: <i>DropGuard</i>, EAI MLICOM 2026</p>
+      <a class="u" href="index.html#publication">See the publication</a>
+    </div>
+  </article>
+
+  <footer><span>© 2026 Pape Saniebe Ndao</span><a class="u" href="index.html">Home</a></footer>
+</div>
+
+<script>
+(function(){
+  var INK="#14213D", GOLD="#B8963E", HAIR="#E6E6E3", MUTED="#71757D", FAINT="#C9CBCF";
+  function fr(x,d){return x.toFixed(d)}
+  function el(svg,tag,a,txt){var e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+
+  // graphique à points sur axe tronqué (ablation, modèles)
+  function dots(id,rows,lo,hi,ticks,L,W,rowH,top){
+    var s=document.getElementById(id), R=W, x=function(v){return L+(v-lo)/(hi-lo)*(R-L)};
+    ticks.forEach(function(t){
+      el(s,"line",{x1:x(t),x2:x(t),y1:top-10,y2:top+rows.length*rowH-14,stroke:HAIR});
+      el(s,"text",{x:x(t),y:top+rows.length*rowH+4,"text-anchor":"middle"},fr(t,2));
+    });
+    rows.forEach(function(r,i){
+      var y=top+i*rowH+rowH/2-12, c=r.hi?GOLD:INK;
+      el(s,"text",{x:0,y:y+4,"class":"lbl"},r.n);
+      el(s,"line",{x1:L,x2:x(r.v),y1:y,y2:y,stroke:r.hi?GOLD:FAINT,"stroke-width":1});
+      el(s,"circle",{cx:x(r.v),cy:y,r:r.hi?6:4.5,fill:c});
+      el(s,"text",{x:x(r.v)+14,y:y+5,"class":"val"+(r.hi?" hi":"")},fr(r.v,3));
+    });
+  }
+  dots("c-ablation",[
+    {n:"Recent window only",v:.699},{n:"History only",v:.728},
+    {n:"History + recent",v:.734},{n:"Full model (85 features)",v:.735,hi:1}
+  ],.68,.745,[.68,.70,.72,.74],230,800,44,14);
+  dots("c-models",[
+    {n:"Logistic regression",v:.725},{n:"Random forest",v:.731},{n:"XGBoost",v:.743,hi:1}
+  ],.71,.75,[.71,.73,.75],150,330,44,14);
+
+  // Brier : barres depuis zéro, plus bas est meilleur
+  (function(){
+    var s=document.getElementById("c-brier"), L=150, R=330, x=function(v){return L+v/.22*(R-L)};
+    var rows=[{n:"Raw probabilities",v:.201},{n:"Constant baseline",v:.112,ref:1},{n:"After calibration",v:.101,hi:1}];
+    [0,.1,.2].forEach(function(t){el(s,"line",{x1:x(t),x2:x(t),y1:4,y2:132,stroke:HAIR});el(s,"text",{x:x(t),y:150,"text-anchor":"middle"},fr(t,1))});
+    rows.forEach(function(r,i){var y=14+i*44;
+      el(s,"text",{x:0,y:y+14,"class":"lbl"},r.n);
+      el(s,"rect",{x:L,y:y+2,width:x(r.v)-L,height:16,fill:r.hi?GOLD:(r.ref?"none":INK),stroke:r.ref?MUTED:"none","stroke-dasharray":r.ref?"3 3":"",rx:1});
+      el(s,"text",{x:x(r.v)+10,y:y+16,"class":"val"+(r.hi?" hi":"")},fr(r.v,3));
+    });
+  })();
+
+  // profils : part des inscrits (barre) et taux d'abandon (point)
+  (function(){
+    var s=document.getElementById("c-profiles");
+    var rows=[{n:"Highly engaged",p:5.1,d:10.2},{n:"Well engaged",p:28.3,d:15.3},{n:"Moderately engaged",p:56.3,d:20.0},{n:"Critical risk",p:10.3,d:23.6,hi:1}];
+    var L1=190,R1=500, L2=570,R2=800, x1=function(v){return L1+v/60*(R1-L1)}, x2=function(v){return L2+v/25*(R2-L2)};
+    el(s,"text",{x:L1,y:12},"Share of enrolments");
+    el(s,"text",{x:L2,y:12},"Later dropout rate");
+    [0,10,20].forEach(function(t){el(s,"line",{x1:x2(t),x2:x2(t),y1:24,y2:206,stroke:HAIR});el(s,"text",{x:x2(t),y:226,"text-anchor":"middle"},t+"%")});
+    rows.forEach(function(r,i){var y=44+i*44;
+      el(s,"text",{x:0,y:y+5,"class":"lbl"},r.n);
+      el(s,"rect",{x:L1,y:y-8,width:x1(r.p)-L1,height:16,fill:INK,rx:1});
+      el(s,"text",{x:x1(r.p)+10,y:y+5,"class":"val"},fr(r.p,1)+"%");
+      el(s,"line",{x1:L2,x2:x2(r.d),y1:y,y2:y,stroke:r.hi?GOLD:FAINT});
+      el(s,"circle",{cx:x2(r.d),cy:y,r:r.hi?6:4.5,fill:r.hi?GOLD:INK});
+      el(s,"text",{x:x2(r.d)+12,y:y+5,"class":"val"+(r.hi?" hi":"")},fr(r.d,1)+"%");
+    });
+  })();
+
+  // entonnoir à J28 : 2 060 abandons
+  (function(){
+    var s=document.getElementById("c-funnel"), L=0, R=880, tot=2060, x=function(v){return L+v/tot*(R-L)};
+    var det=Math.round(1010*.436);
+    var seg=[{v:1050,c:"#E9E9E6",t:"Already withdrawn by day 28",n:"1,050",tc:MUTED},{v:det,c:GOLD,t:"Flagged by DropGuard",n:"≈ 440",tc:GOLD},{v:1010-det,c:INK,t:"Still enrolled, not flagged",n:"≈ 570",tc:INK}];
+    var cx=0;
+    seg.forEach(function(g,i){
+      el(s,"rect",{x:x(cx),y:20,width:x(cx+g.v)-x(cx)-(i<2?2:0),height:40,fill:g.c});
+      el(s,"text",{x:x(cx),y:86,"class":"val",fill:g.tc,style:"fill:"+g.tc},g.n);
+      el(s,"text",{x:x(cx),y:106},g.t);
+      cx+=g.v;
+    });
+    // accolade des encore inscrits
+    var a=x(1050), b=R;
+    el(s,"path",{d:"M"+a+" 12 v-6 H"+b+" v6",fill:"none",stroke:INK,"stroke-width":1});
+    el(s,"text",{x:(a+b)/2,y:0,"text-anchor":"middle",style:"fill:#14213D"},"1,010 still enrolled, 43.6% flagged");
+  })();
+
+  // trajectoires : J28 et J140 (deux points mesurés)
+  (function(){
+    var s=document.getElementById("c-traj"), L=200, R=840, x=function(v){return L+v/.33*(R-L)};
+    [0,.1,.2,.3].forEach(function(t){el(s,"line",{x1:x(t),x2:x(t),y1:10,y2:122,stroke:HAIR});el(s,"text",{x:x(t),y:142,"text-anchor":"middle"},fr(t,1))});
+    [[.246,"alert threshold"],[.305,"critical threshold"]].forEach(function(t){
+      el(s,"line",{x1:x(t[0]),x2:x(t[0]),y1:4,y2:122,stroke:GOLD,"stroke-dasharray":"3 3"});
+      el(s,"text",{x:x(t[0])+5,y:10,style:"fill:#B8963E"},t[1]);
+    });
+    var rows=[{n:"Future dropouts",a:.255,b:.160,hi:1},{n:"Persisters",a:.171,b:.072}];
+    rows.forEach(function(r,i){var y=46+i*46, c=r.hi?INK:MUTED;
+      el(s,"text",{x:0,y:y+5,"class":"lbl"},r.n);
+      el(s,"line",{x1:x(r.b),x2:x(r.a),y1:y,y2:y,stroke:c,"stroke-width":1.5});
+      el(s,"circle",{cx:x(r.b),cy:y,r:5,fill:"#fff",stroke:c,"stroke-width":1.5});
+      el(s,"circle",{cx:x(r.a),cy:y,r:6,fill:c});
+      el(s,"text",{x:x(r.a)+12,y:y+5,"class":"val"},fr(r.a,3));
+      el(s,"text",{x:x(r.b)-12,y:y+5,"text-anchor":"end",style:"fill:#71757D;font-size:13px"},fr(r.b,3));
+    });
+    el(s,"circle",{cx:L,cy:158,r:5,fill:INK}); el(s,"text",{x:L+12,y:162},"Day 28");
+    el(s,"circle",{cx:L+90,cy:158,r:4.5,fill:"#fff",stroke:INK,"stroke-width":1.5}); el(s,"text",{x:L+102,y:162},"Day 140");
+  })();
+})();
+</script>
+</body>
+</html>

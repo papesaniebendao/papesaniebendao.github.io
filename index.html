@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pape Saniebe Ndao — Machine Learning Engineer</title>
+<meta name="description" content="Machine Learning Engineer. Systèmes de recommandation, IA explicable, mise en production. Créateur de DropGuard, article présenté à EAI MLICOM 2026.">
+<link rel="canonical" href="https://papesaniebendao.github.io/">
+<link rel="alternate" hreflang="fr" href="https://papesaniebendao.github.io/">
+<link rel="alternate" hreflang="en" href="https://papesaniebendao.github.io/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pape Saniebe Ndao — Machine Learning Engineer">
+<meta property="og:description" content="Machine Learning Engineer. Systèmes de recommandation, IA explicable, mise en production. Créateur de DropGuard, article présenté à EAI MLICOM 2026.">
+<meta property="og:image" content="https://papesaniebendao.github.io/assets/og-image.png">
+<meta property="og:url" content="https://papesaniebendao.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2314213D'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23B8963E'%3EPN%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213D; --text:#2B2F36; --muted:#71757D; --faint:#A3A6AC;
+  --hair:#E6E6E3; --soft:#F5F5F3; --gold:#B8963E; --bg:#FFFFFF;
+  --serif:"Newsreader", Georgia, serif;
+  --sans:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.col{max-width:680px;margin:0 auto;padding:0 28px}
+.wide{max-width:1080px;margin:0 auto;padding:0 28px}
+.u{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:color .2s}
+.u:hover{color:var(--ink);background-image:linear-gradient(var(--gold),var(--gold))}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
+
+/* en-tête */
+header{padding:32px 0 0}
+header .wide{display:flex;align-items:center;gap:14px}
+header img{width:34px;height:34px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+header .name{font-weight:500;color:var(--ink);margin-right:auto;font-size:15px}
+header nav{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+header nav a:hover{color:var(--ink)}
+.lang{font:500 12px var(--sans);color:var(--muted);border:1px solid var(--hair);border-radius:20px;padding:3px 9px;margin-left:8px}
+
+/* intro */
+.intro{padding-top:120px;padding-bottom:88px}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);margin:0 0 34px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(184,150,62,.15)}
+.intro h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,6vw,72px);line-height:1.03;letter-spacing:-.025em;color:var(--ink);margin:0 0 40px;max-width:20ch}
+.intro .sub{display:grid;grid-template-columns:minmax(0,34em) auto;gap:48px;align-items:end;justify-content:space-between}
+.intro p{font-size:17.5px;margin:0}
+.intro .links{display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink);font-weight:500;text-align:right;white-space:nowrap}
+
+/* méthode : la pièce maîtresse */
+.method{padding-bottom:112px}
+.m-box{border:1px solid var(--hair);border-radius:8px;padding:40px 40px 32px;background:linear-gradient(#FCFCFB,#fff)}
+.m-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin:0 0 36px}
+.m-head h2{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--ink);margin:0;font-style:normal}
+.m-head span{font-size:13px;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:k}
+.step{position:relative;padding-right:22px;counter-increment:k}
+.step + .step::before{content:"";position:absolute;top:47px;left:-22px;width:22px;height:1px;background:var(--ink);transform-origin:left;transform:scaleX(var(--line,1));transition:transform .5s ease}
+.step button{all:unset;cursor:pointer;display:block;width:100%;border-radius:4px}
+.glyph{height:94px;border:1px solid var(--hair);border-radius:5px;background:#fff;display:grid;place-items:center;transition:border-color .25s, box-shadow .25s}
+.glyph svg{width:120px;height:64px;overflow:visible}
+.step .n{display:block;margin-top:16px;font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.step .n::before{content:"0" counter(k)}
+.step .t{display:block;font-family:var(--serif);font-size:22px;line-height:1.2;color:var(--ink);margin-top:2px}
+.step.on .glyph{border-color:var(--ink);box-shadow:0 12px 26px -18px rgba(20,33,61,.5)}
+.m-detail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start;margin:32px 0 0;padding-top:22px;border-top:1px solid var(--hair);min-height:5.2em}
+.m-detail p{margin:0;font-size:15.5px;max-width:46em}
+.m-detail p b{color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:300px}
+.chips span{font-size:12.5px;border:1px solid var(--hair);border-radius:999px;padding:3px 10px;color:var(--muted);white-space:nowrap}
+.js .step{opacity:0;transform:translateY(6px);transition:opacity .6s ease, transform .6s ease}
+.js .step + .step::before{--line:0}
+.play .step{opacity:1;transform:none}
+.play .step + .step::before{--line:1}
+.js .draw{stroke-dasharray:180;stroke-dashoffset:180}
+.play .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1) .9s}
+.js .grow{transform:scaleX(0)} .grow{transform-box:fill-box;transform-origin:left}
+.play .grow{transform:scaleX(1);transition:transform .8s cubic-bezier(.2,.8,.2,1) 1.2s}
+@media (prefers-reduced-motion:reduce){.js .step,.js .draw,.js .grow{transition:none!important;opacity:1;transform:none;stroke-dashoffset:0}.js .step + .step::before{--line:1}}
+
+/* sections */
+section{padding:96px 0;border-top:1px solid var(--hair)}
+.label{font-family:var(--serif);font-weight:400;font-style:italic;font-size:20px;color:var(--muted);margin:0 0 44px}
+
+/* à propos */
+.about{display:grid;grid-template-columns:260px minmax(0,1fr);gap:64px;align-items:start}
+.about figure{margin:0}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:4px;filter:grayscale(1) contrast(1.04)}
+.about figcaption{font-size:12.5px;color:var(--faint);margin-top:10px}
+.about .big{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.3;color:var(--ink);margin:0 0 24px;letter-spacing:-.01em}
+.about p{margin:0 0 16px;font-size:16.5px;max-width:36em}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:34px 0 0;padding:22px 0 0;border-top:1px solid var(--hair)}
+.facts div{display:flex;flex-direction:column;gap:4px}
+.facts dd{order:1;margin:0;font-family:var(--serif);font-weight:300;font-size:30px;color:var(--ink);line-height:1.1}
+.facts dt{order:2;font-size:13px;color:var(--muted)}
+
+/* travaux */
+.works{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.card{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:8px;padding:34px;transition:border-color .25s, box-shadow .25s;min-height:100%}
+.card:hover{border-color:#CFCFCB;box-shadow:0 22px 44px -32px rgba(20,33,61,.4)}
+.card .k{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.card h3{font-family:var(--serif);font-weight:300;font-size:40px;line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin:0 0 14px}
+.card p{margin:0 0 26px;font-size:15.5px}
+.card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:auto 0 26px;padding:20px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.card dl div{display:flex;flex-direction:column;gap:4px}
+.card dd{order:1;margin:0;font-family:var(--serif);font-weight:300;font-size:30px;line-height:1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.card dt{order:2;font-size:12.5px;color:var(--muted);line-height:1.4}
+.card .go{font-size:14.5px;font-weight:500;color:var(--ink)}
+.card .go span{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.card:hover .go span{background-image:linear-gradient(var(--gold),var(--gold))}
+.card .tag{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px}
+.card .tag span{font-size:12.5px;color:var(--muted);background:var(--soft);border-radius:4px;padding:2px 8px}
+
+.list{list-style:none;margin:40px 0 0;padding:0}
+.list li{display:grid;grid-template-columns:200px 1fr auto;gap:6px 28px;padding:18px 0;border-top:1px solid var(--hair);align-items:baseline}
+.list li:last-child{border-bottom:1px solid var(--hair)}
+.list .t{font-weight:500;color:var(--ink)}
+.list .d{color:var(--muted);font-size:15px}
+.list .y{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* compétences */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 48px;margin:0}
+.skills div{border-top:1px solid var(--ink);padding-top:14px}
+.skills dt{font-family:var(--serif);font-size:20px;color:var(--ink);margin:0 0 8px}
+.skills dd{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+
+.domains{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);margin:0}
+.domains div{padding:22px 24px 24px 0;border-bottom:1px solid var(--hair)}
+.domains div:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--hair)}
+.domains dt{font-family:var(--serif);font-size:21px;line-height:1.2;color:var(--ink);margin:0 0 6px}
+.domains dd{margin:0;font-size:14.5px;color:var(--text)}
+.domains .pr{color:var(--muted);font-size:13px;margin-top:10px}
+.domains .pr b{color:var(--gold);font-weight:500}
+.dom-intro{max-width:40em;margin:-20px 0 40px;font-size:16.5px}
+@media (max-width:920px){.domains{grid-template-columns:1fr 1fr}.domains div:not(:nth-child(3n+1)){padding-left:0;border-left:0}.domains div:nth-child(2n){padding-left:20px;border-left:1px solid var(--hair)}}
+@media (max-width:640px){.domains{grid-template-columns:1fr}.domains div:nth-child(2n){padding-left:0;border-left:0}}
+/* publication */
+.paper{display:grid;grid-template-columns:200px 1fr;gap:28px}
+.paper .venue{font-size:14px;color:var(--muted)}
+.paper .venue b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;color:var(--ink);line-height:1.1;margin-bottom:4px}
+.paper .title{font-family:var(--serif);font-size:24px;line-height:1.3;color:var(--ink);margin:0 0 12px;font-weight:400}
+.paper p{margin:0 0 6px;color:var(--muted);font-size:15px}
+.paper .authors b{color:var(--text);font-weight:500}
+
+/* parcours */
+.path li{grid-template-columns:40px 1fr auto;column-gap:18px}
+.path .logo{grid-row:1 / span 2;width:40px;height:40px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.05);opacity:.85;transition:filter .3s,opacity .3s;align-self:start;margin-top:2px}
+.path li:hover .logo{filter:none;opacity:1}
+.path .mono{display:grid;place-items:center;background:#F1F1EF;color:var(--muted);font:600 11px var(--sans)}
+.path .t{grid-column:2}
+.path .d{grid-column:2;grid-row:2}
+.path .y{grid-column:3;grid-row:1}
+
+/* contact */
+.contact{padding:120px 0 40px;border-top:1px solid var(--hair)}
+.contact .big{font-family:var(--serif);font-weight:300;font-size:clamp(40px,6vw,72px);color:var(--ink);line-height:1.03;margin:0 0 30px;letter-spacing:-.025em;max-width:13ch}
+.contact .mail{font-size:20px;color:var(--ink);font-weight:500}
+.contact .alt{display:flex;gap:26px;margin-top:24px;font-size:14.5px;color:var(--muted)}
+footer{padding:72px 0 40px;font-size:13px;color:var(--muted)}
+footer .wide{display:flex;justify-content:space-between}
+
+@media (max-width:920px){
+  .steps{grid-template-columns:1fr 1fr;row-gap:28px}
+  .step:nth-child(3)::before{display:none}
+  .works,.about{grid-template-columns:1fr}
+  .about{gap:36px}
+  .about figure{max-width:240px}
+  .skills{grid-template-columns:1fr 1fr}
+  .m-detail{grid-template-columns:1fr}
+  .chips{justify-content:flex-start;max-width:none}
+}
+@media (max-width:640px){
+  header nav{display:none}
+  .intro{padding-top:72px;padding-bottom:64px}
+  .intro .sub{grid-template-columns:1fr;gap:28px}
+  .intro .links{text-align:left;flex-direction:row;flex-wrap:wrap;gap:10px 22px}
+  .m-box{padding:26px 20px}
+  .m-head{flex-direction:column;gap:4px}
+  .steps{grid-template-columns:1fr}
+  .step::before{display:none}
+  .step button{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+  .glyph{height:72px} .glyph svg{width:96px}
+  .step .n{margin-top:0}
+  section{padding:72px 0}
+  .card{padding:24px} .card h3{font-size:34px}
+  .card dl,.facts{grid-template-columns:1fr 1fr}
+  .skills{grid-template-columns:1fr}
+  .paper{grid-template-columns:1fr;gap:12px}
+  .list li{grid-template-columns:1fr;row-gap:2px}
+  .list .y{order:-1}
+  .path li{grid-template-columns:40px 1fr}
+  .path .logo{grid-row:1 / span 3}
+  .path .y{grid-column:2;grid-row:1}
+  .path .t{grid-row:2} .path .d{grid-row:3}
+}
+</style>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-lang]");if(a){try{localStorage.setItem("lang",a.getAttribute("data-lang"))}catch(x){}}});try{var l=localStorage.getItem("lang");if(!l&&!/^fr/i.test(navigator.language||"fr"))location.replace("en/")}catch(x){}})();</script>
+<link rel="stylesheet" href="assets/motion.css">
+<script src="assets/motion.js" defer></script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<header>
+  <div class="wide">
+    <img src="assets/pape-saniebe-ndao.jpg" alt="" width="34" height="34">
+    <a class="name" href="./">Pape Saniebe Ndao</a>
+    <nav><a href="#travaux">Travaux</a><a href="#apropos">À propos</a><a href="#competences">Domaines</a><a href="#parcours">Parcours</a><a href="assets/CV_Pape_Saniebe_Ndao_FR.pdf" download>CV</a></nav>
+    <a class="lang" href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
+  </div>
+</header>
+
+<main>
+  <div class="wide intro">
+    <p class="status"><i></i>Disponible pour un stage ou un premier poste</p>
+    <h1>Je transforme des données en systèmes d'IA utiles, de l'analyse jusqu'à la production.</h1>
+    <div class="sub">
+      <p>Machine Learning Engineer, diplômé d'un Master en informatique avec 18/20, mention Très Bien. Je transforme des données brutes en systèmes utiles, de l'analyse jusqu'à la mise en production, au Sénégal, en France ou à distance.</p>
+      <div class="links"><a class="u" href="#travaux">Voir mes travaux</a><a class="u" href="assets/CV_Pape_Saniebe_Ndao_FR.pdf" download>Télécharger le CV</a><a class="u" href="#contact">Me contacter</a></div>
+    </div>
+  </div>
+
+  <!-- Pièce maîtresse : la méthode, illustrée par plusieurs projets -->
+  <div class="wide method">
+    <figure class="m-box" id="method" style="margin:0">
+      <div class="m-head"><h2>Ma façon de travailler, de la donnée au produit</h2><span>Survolez ou touchez une étape</span></div>
+      <ol class="steps">
+        <li class="step on"><button type="button" aria-describedby="mdetail">
+          <span class="glyph"><svg viewBox="0 0 120 64" aria-hidden="true"><g id="dots" fill="#14213D"></g></svg></span>
+          <span class="txt"><span class="n"></span><span class="t">Comprendre les données</span></span></button></li>
+        <li class="step"><button type="button" aria-describedby="mdetail">
+          <span class="glyph"><svg viewBox="0 0 120 64" aria-hidden="true" fill="none">
+            <line x1="20" y1="58" x2="108" y2="58" stroke="#E6E6E3"/><line x1="20" y1="58" x2="20" y2="4" stroke="#E6E6E3"/>
+            <line x1="20" y1="58" x2="108" y2="4" stroke="#C9CBCF" stroke-dasharray="3 3"/>
+            <path class="draw" d="M20 58 C 26 30, 40 16, 62 10 S 96 5, 108 4" stroke="#14213D" stroke-width="1.6"/>
+            <circle cx="40" cy="20" r="3" fill="#B8963E"/>
+          </svg></span>
+          <span class="txt"><span class="n"></span><span class="t">Modéliser et mesurer</span></span></button></li>
+        <li class="step"><button type="button" aria-describedby="mdetail">
+          <span class="glyph"><svg viewBox="0 0 120 64" aria-hidden="true">
+            <g fill="#EDEDEA"><rect x="12" y="8" width="96" height="6" rx="3"/><rect x="12" y="22" width="96" height="6" rx="3"/><rect x="12" y="36" width="96" height="6" rx="3"/><rect x="12" y="50" width="96" height="6" rx="3"/></g>
+            <rect class="grow" x="12" y="8" width="62" height="6" rx="3" fill="#B8963E"/><rect class="grow" x="12" y="22" width="34" height="6" rx="3" fill="#14213D"/>
+            <rect class="grow" x="12" y="36" width="20" height="6" rx="3" fill="#14213D"/><rect class="grow" x="12" y="50" width="9" height="6" rx="3" fill="#14213D"/>
+          </svg></span>
+          <span class="txt"><span class="n"></span><span class="t">Expliquer les résultats</span></span></button></li>
+        <li class="step"><button type="button" aria-describedby="mdetail">
+          <span class="glyph"><svg viewBox="0 0 120 64" aria-hidden="true" fill="none" stroke="#14213D" stroke-width="1.2">
+            <rect x="30" y="6" width="60" height="14" rx="2"/><rect x="30" y="25" width="60" height="14" rx="2"/><rect x="30" y="44" width="60" height="14" rx="2"/>
+            <g fill="#B8963E" stroke="none"><circle cx="38" cy="13" r="2"/><circle cx="38" cy="32" r="2"/><circle cx="38" cy="51" r="2"/></g>
+            <g stroke="#C9CBCF"><line x1="46" y1="13" x2="78" y2="13"/><line x1="46" y1="32" x2="72" y2="32"/><line x1="46" y1="51" x2="82" y2="51"/></g>
+            <path d="M8 32 h14 M98 32 h14" stroke="#14213D"/><path d="M108 28 l4 4 l-4 4" stroke="#14213D"/>
+          </svg></span>
+          <span class="txt"><span class="n"></span><span class="t">Mettre en production</span></span></button></li>
+      </ol>
+      <div class="m-detail" aria-live="polite"><p id="mdetail"></p><div class="chips" id="mchips"></div></div>
+    </figure>
+  </div>
+
+  <section id="apropos">
+    <div class="wide">
+      <p class="label">À propos</p>
+      <div class="about">
+        <figure><img src="assets/pape-saniebe-ndao.jpg" alt="Portrait de Pape Saniebe Ndao"><figcaption>Saint-Louis, Sénégal</figcaption></figure>
+        <div>
+          <p class="big">J'aime les projets où un modèle sert vraiment à quelqu'un : un enseignant qui sait quel étudiant aider, une commune qui sait où protéger son littoral.</p>
+          <p>Formé à l'Université Gaston Berger, j'ai commencé par le développement web et mobile avant de me spécialiser en data science et en machine learning. Ce double parcours me permet d'aller au bout des choses : un modèle bien évalué, mais aussi l'API et l'interface qui le rendent utilisable.</p>
+          <p>Je suis particulièrement attiré par les systèmes de recommandation et l'IA explicable. Je cherche aujourd'hui un stage ou un premier poste où apprendre auprès d'une équipe exigeante.</p>
+          <dl class="facts">
+            <div><dt>Note de soutenance, mention Très Bien</dt><dd>18/20</dd></div>
+            <div><dt>Article accepté, actes Springer</dt><dd>MLICOM</dd></div>
+            <div><dt>Certificat professionnel, 12 cours</dt><dd>IBM</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="travaux">
+    <div class="wide">
+      <p class="label">Travaux choisis</p>
+      <div class="works">
+        <a class="card" href="dropguard.html">
+          <p class="k">Étude de cas, mémoire de Master (2025 – 2026)</p>
+          <h3>DropGuard</h3>
+          <p>Repérer tôt les étudiants qui risquent d'abandonner un cours en ligne, expliquer pourquoi, et proposer à l'enseignant les bonnes ressources. Déployé dans Moodle, publié à EAI MLICOM 2026.</p>
+          <div class="tag"><span>XGBoost</span><span>SHAP</span><span>K-Means</span><span>FastAPI</span><span>Docker</span></div>
+          <dl><div><dt>AUC sur test indépendant</dt><dd>0,743</dd></div><div><dt>Erreur de calibration</dt><dd>÷&thinsp;2</dd></div><div><dt>Interactions analysées</dt><dd>10,6 M</dd></div></dl>
+          <span class="go"><span>Lire l'étude de cas</span></span>
+        </a>
+        <article class="card">
+          <p class="k">Projet data (2024 – 2025)</p>
+          <h3>AI-Kawral Côtier</h3>
+          <p>Prédire l'érosion du littoral sénégalais en croisant images satellitaires et données climatiques, pour montrer où intervenir en priorité.</p>
+          <div class="tag"><span>Sentinel-2</span><span>Earth Engine</span><span>Random Forest</span><span>LSTM</span></div>
+          <dl><div><dt>Observations géolocalisées</dt><dd>2 771</dd></div><div><dt>Accuracy, Random Forest</dt><dd>87&thinsp;%</dd></div><div><dt>MAE à 12 mois, LSTM</dt><dd>0,17</dd></div></dl>
+          <span class="go" style="color:var(--muted)">Étude de cas à venir</span>
+        </article>
+      </div>
+      <ul class="list">
+        <li><a class="t u" href="https://github.com/papesaniebendao/spacex-data-science-capstone" rel="noopener">SpaceX Falcon 9</a><span class="d">Prédire le succès des atterrissages à partir des données de l'API SpaceX. Projet final du certificat IBM, 83 % d'accuracy.</span><span class="y">2026</span></li>
+        <li><span class="t">AgriConnect</span><span class="d">Place de marché agricole sur mobile, avec analyse prédictive des données. Flutter et Firebase.</span><span class="y">2023</span></li>
+        <li><span class="t">Plateforme de recrutement</span><span class="d">Application web de recherche d'emploi avec authentification sécurisée. Spring Boot, Angular, PostgreSQL.</span><span class="y"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="competences">
+    <div class="wide">
+      <p class="label">Domaines d'intervention</p>
+      <p class="dom-intro">Quel que soit le sujet, j'applique la même méthode. Voici les types de projets sur lesquels je peux intervenir, chacun appuyé par un travail réel.</p>
+      <dl class="domains"><div><dt>Machine learning prédictif</dt><dd>Prédire un risque, un comportement, un résultat.</dd><dd class="pr"><b>Preuve :</b> DropGuard, SpaceX. XGBoost, scikit-learn, calibration.</dd></div><div><dt>Séries temporelles et prévision</dt><dd>Anticiper une évolution dans le temps.</dd><dd class="pr"><b>Preuve :</b> AI-Kawral, DropGuard. LSTM, fenêtres temporelles.</dd></div><div><dt>Images satellitaires et géospatial</dt><dd>Exploiter images et données localisées.</dd><dd class="pr"><b>Preuve :</b> AI-Kawral. Sentinel-2, Earth Engine, Folium.</dd></div><div><dt>IA générative et LLM</dt><dd>Intégrer un modèle de langage avec des garde-fous.</dd><dd class="pr"><b>Preuve :</b> DropGuard. Groq, Ollama, prompts encadrés.</dd></div><div><dt>Systèmes de recommandation</dt><dd>Proposer le bon contenu à la bonne personne.</dd><dd class="pr"><b>Preuve :</b> DropGuard. Profils K-Means, ALS.</dd></div><div><dt>IA explicable</dt><dd>Rendre une prédiction compréhensible et utilisable.</dd><dd class="pr"><b>Preuve :</b> DropGuard. SHAP, causes lisibles.</dd></div><div><dt>Analyse de données et tableaux de bord</dt><dd>Répondre à une question métier avec des chiffres.</dd><dd class="pr"><b>Preuve :</b> SpaceX, AI-Kawral. SQL, Pandas, Plotly, Dash.</dd></div><div><dt>Big data</dt><dd>Traiter de gros volumes de données.</dd><dd class="pr"><b>Preuve :</b> 10,6 M interactions. PySpark, Spark ML.</dd></div><div><dt>Mise en production et applications</dt><dd>Livrer un modèle utilisable au quotidien.</dd><dd class="pr"><b>Preuve :</b> DropGuard, AgriConnect. FastAPI, Docker, MLflow, Flutter, Spring Boot.</dd></div></dl>
+    </div>
+  </section>
+
+  <section id="publication">
+    <div class="wide">
+      <p class="label">Publication</p>
+      <div class="paper">
+        <p class="venue"><b>MLICOM 2026</b>Sanya, Chine<br>Actes Springer</p>
+        <div>
+          <p class="title">DropGuard: Integrating Early Dropout Prediction, Explainability, and Pedagogical Recommendation in MOOCs</p>
+          <p class="authors">A. Diattara, <b>P. S. Ndao</b>, E. S. M. Diop, A. Ndiaye, O. Fall</p>
+          <p>9th EAI International Conference on Machine Learning and Intelligent Communications. Évalué par les pairs, accepté et présenté ; à paraître chez Springer (LNICST).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <div class="wide">
+      <p class="label">Parcours</p>
+      <ul class="list path" style="margin-top:0">
+        <li><img class="logo" src="assets/logo-ugb.png" alt="Université Gaston Berger"><span class="t">Master en informatique, mention Très Bien</span><span class="d">Université Gaston Berger, Saint-Louis. Gestion de Données et Ingénierie Logicielle.</span><span class="y">2023 – 2026</span></li>
+        <li><span class="logo mono" aria-hidden="true">IBM</span><span class="t">IBM Data Science Professional Certificate</span><span class="d">Coursera, 12 cours.</span><span class="y">2026</span></li>
+        <li><img class="logo" src="assets/logo-ugb.png" alt="Université Gaston Berger"><span class="t">Licence en informatique</span><span class="d">Université Gaston Berger, Saint-Louis. Systèmes d'Information.</span><span class="y">2020 – 2023</span></li>
+        <li><span class="logo mono" aria-hidden="true">LVN</span><span class="t">Baccalauréat S1</span><span class="d">Lycée Valdiodio Ndiaye, Kaolack. Mathématiques et Sciences physiques.</span><span class="y">2020</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <div class="wide">
+      <p class="big">Travaillons ensemble.</p>
+      <a class="mail u" href="mailto:ndaopapesaniebe3@gmail.com">ndaopapesaniebe3@gmail.com</a>
+      <div class="alt"><a class="u" href="https://www.linkedin.com/in/papesaniebendao" rel="noopener">LinkedIn</a><a class="u" href="https://github.com/papesaniebendao" rel="noopener">GitHub</a><a class="u" href="assets/CV_Pape_Saniebe_Ndao_FR.pdf" download>CV en français</a><a class="u" href="assets/CV_Pape_Saniebe_Ndao_EN.pdf" download>CV en anglais</a></div>
+    </div>
+  </div>
+</main>
+<footer><div class="wide"><span>© 2026 Pape Saniebe Ndao</span><span>Saint-Louis, Sénégal</span></div></footer>
+
+<script>
+(function(){
+  var g=document.getElementById("dots"), seed=11, h="";
+  function r(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var i=0;i<130;i++){var x=8+r()*104,y=6+r()*52,big=r()>.93;h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(big?1.9:1.1)+'"'+(big?' fill="#B8963E"':'')+'/>'}
+  g.innerHTML=h;
+  var D=[
+    ["<b>Comprendre les données.</b> Collecter, nettoyer et construire des variables qui ont un sens métier, en vérifiant qu'aucune information du futur ne s'y glisse.",
+     ["DropGuard : 10,6 M interactions","AI-Kawral : Sentinel-2, ERA5, NOAA","SpaceX : API et SQL"]],
+    ["<b>Modéliser et mesurer.</b> Comparer plusieurs modèles, valider sans tricher, calibrer les probabilités et fixer des seuils selon le coût réel d'une erreur.",
+     ["DropGuard : XGBoost, AUC 0,743","AI-Kawral : Random Forest et LSTM","SpaceX : 3 modèles comparés"]],
+    ["<b>Expliquer les résultats.</b> Traduire les prédictions en causes, en profils ou en cartes qu'une personne non technicienne peut comprendre et utiliser.",
+     ["DropGuard : SHAP, 4 causes","AI-Kawral : cartes des zones à risque","SpaceX : tableau de bord"]],
+    ["<b>Mettre en production.</b> Emballer le modèle dans une API, l'intégrer à l'outil existant et rendre l'ensemble reproductible.",
+     ["DropGuard : FastAPI, Docker, Moodle","AgriConnect : Flutter, Firebase","Recrutement : Spring Boot, Angular"]]
+  ];
+  var steps=[].slice.call(document.querySelectorAll(".step")), det=document.getElementById("mdetail"), ch=document.getElementById("mchips");
+  function show(k){steps.forEach(function(s,i){s.classList.toggle("on",i===k)});det.innerHTML=D[k][0];ch.innerHTML=D[k][1].map(function(c){return "<span>"+c+"</span>"}).join("")}
+  steps.forEach(function(s,i){var b=s.querySelector("button");["mouseenter","focus","click"].forEach(function(ev){b.addEventListener(ev,function(){show(i)})})});
+  show(0);
+  var m=document.getElementById("method");
+  steps.forEach(function(s,i){s.style.transitionDelay=(i*.22)+"s"});
+  requestAnimationFrame(function(){setTimeout(function(){m.classList.add("play")},250)});
+})();
+</script>
+</body>
+</html>
