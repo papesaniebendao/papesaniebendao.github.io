@@ -15,7 +15,8 @@
 <meta property="og:url" content="https://papesaniebendao.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2314213D'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23B8963E'%3EPN%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -142,6 +143,24 @@ section{padding:96px 0;border-top:1px solid var(--hair)}
 .dom-intro{max-width:40em;margin:-20px 0 40px;font-size:16.5px}
 @media (max-width:920px){.domains{grid-template-columns:1fr 1fr}.domains div:not(:nth-child(3n+1)){padding-left:0;border-left:0}.domains div:nth-child(2n){padding-left:20px;border-left:1px solid var(--hair)}}
 @media (max-width:640px){.domains{grid-template-columns:1fr}.domains div:nth-child(2n){padding-left:0;border-left:0}}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:181px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),var(--hair) 40%)}
+.tl li{display:grid;grid-template-columns:140px 84px 1fr;align-items:start;padding:0 0 52px}
+.tl li:last-child{padding-bottom:0}
+.tl .yr{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1;color:var(--faint);text-align:right;padding-top:6px;font-variant-numeric:lining-nums}
+.tl .yr small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--faint);margin-top:8px}
+.tl li.now .yr{color:var(--ink)}
+.tl .node{justify-self:center;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--hair);display:grid;place-items:center;overflow:hidden;position:relative;z-index:1}
+.tl li.now .node{box-shadow:0 0 0 6px #fff,0 0 0 7px var(--gold)}
+.tl .node img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .3s}
+.tl li:hover .node img{filter:none}
+.tl .node span{font:600 11px var(--sans);color:var(--muted)}
+.tl h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;color:var(--ink);margin:4px 0 6px;letter-spacing:-.01em}
+.tl p{margin:0;color:var(--muted);font-size:15px;max-width:38em}
+.tl .badge{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--gold);border:1px solid rgba(184,150,62,.45);border-radius:999px;padding:3px 11px}
+@media (max-width:640px){.tl::before{left:21px}.tl li{grid-template-columns:44px 1fr;column-gap:18px;padding-bottom:40px}
+.tl .node{grid-row:1 / span 2;grid-column:1}.tl .yr{grid-column:2;text-align:left;font-size:22px;padding-top:0}.tl .yr small{display:inline;margin-left:8px}
+.tl .txt{grid-column:2}}
 /* publication */
 .paper{display:grid;grid-template-columns:200px 1fr;gap:28px}
 .paper .venue{font-size:14px;color:var(--muted)}
@@ -336,12 +355,7 @@ footer .wide{display:flex;justify-content:space-between}
   <section id="parcours">
     <div class="wide">
       <p class="label">Parcours</p>
-      <ul class="list path" style="margin-top:0">
-        <li><img class="logo" src="assets/logo-ugb.png" alt="Université Gaston Berger"><span class="t">Master en informatique, mention Très Bien</span><span class="d">Université Gaston Berger, Saint-Louis. Gestion de Données et Ingénierie Logicielle.</span><span class="y">2023 – 2026</span></li>
-        <li><span class="logo mono" aria-hidden="true">IBM</span><span class="t">IBM Data Science Professional Certificate</span><span class="d">Coursera, 12 cours.</span><span class="y">2026</span></li>
-        <li><img class="logo" src="assets/logo-ugb.png" alt="Université Gaston Berger"><span class="t">Licence en informatique</span><span class="d">Université Gaston Berger, Saint-Louis. Systèmes d'Information.</span><span class="y">2020 – 2023</span></li>
-        <li><span class="logo mono" aria-hidden="true">LVN</span><span class="t">Baccalauréat S1</span><span class="d">Lycée Valdiodio Ndiaye, Kaolack. Mathématiques et Sciences physiques.</span><span class="y">2020</span></li>
-      </ul>
+      <ol class="tl stagger-tl"><li class="now"><div class="yr">2026<small>2023 – 2026</small></div><div class="node" aria-hidden="true"><img src="assets/logo-ugb.png" alt=""></div><div class="txt"><h3>Master en informatique</h3><p>Université Gaston Berger, Saint-Louis. Gestion de Données et Ingénierie Logicielle. Mémoire DropGuard, sous la direction de Dr Awa Diattara.</p><span class="badge">18/20, mention Très Bien</span></div></li><li class=""><div class="yr">2026<small>Certificat</small></div><div class="node" aria-hidden="true"><span>IBM</span></div><div class="txt"><h3>IBM Data Science Professional Certificate</h3><p>Coursera, 12 cours : Python, SQL, machine learning, visualisation.</p></div></li><li class=""><div class="yr">2023<small>2020 – 2023</small></div><div class="node" aria-hidden="true"><img src="assets/logo-ugb.png" alt=""></div><div class="txt"><h3>Licence en informatique</h3><p>Université Gaston Berger, Saint-Louis. Systèmes d'Information.</p></div></li><li class=""><div class="yr">2020<small>Baccalauréat</small></div><div class="node" aria-hidden="true"><span>LVN</span></div><div class="txt"><h3>Baccalauréat S1</h3><p>Lycée Valdiodio Ndiaye, Kaolack. Mathématiques et Sciences physiques.</p></div></li></ol>
     </div>
   </section>
 

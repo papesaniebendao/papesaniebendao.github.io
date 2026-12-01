@@ -70,7 +70,7 @@
   var numbers = $(".facts dd, .card dd, .keys dd, .figs dd, .ba .a");
 
   /* ---------- 3. Cascades et graphiques ---------- */
-  var staggers = $(".list, .domains, .skills, .works, .about .facts, .paper, .stack");
+  var staggers = $(".list, .tl, .domains, .skills, .works, .about .facts, .paper, .stack");
   staggers.forEach(function (g) {
     g.classList.add("stagger");
     [].slice.call(g.children).forEach(function (c, i) { c.style.transitionDelay = (i * 0.08).toFixed(2) + "s"; });
